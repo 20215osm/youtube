@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube Shorts Blocker</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="popup-container">
+        <header>
+            <h1>🚫 Shorts Blocker</h1>
+            <div class="status-indicator" id="statusIndicator">
+                <span class="status-dot active"></span>
+                <span class="status-text">활성</span>
+            </div>
+        </header>
+
+        <main>
+            <!-- 쇼츠 차단 토글 -->
+            <section class="shorts-section">
+                <div class="toggle-item">
+                    <div class="toggle-info">
+                        <h3>📱 쇼츠 차단</h3>
+                        <p>YouTube 쇼츠 자동 숨김</p>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="shortsToggle" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>YouTube Shorts Blocker v1.0</p>
+        </footer>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>

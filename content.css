@@ -1,0 +1,134 @@
+/* YouTube Content Filter - Content Styles */
+
+/* 차단된 콘텐츠 스타일 */
+.youtube-filter-blocked {
+  display: none !important;
+}
+
+/* 관심 콘텐츠 강조 스타일 */
+.youtube-filter-interest {
+  position: relative;
+  border: 2px solid #4CAF50 !important;
+  border-radius: 8px !important;
+  box-shadow: 0 2px 8px rgba(76, 175, 80, 0.3) !important;
+  background: linear-gradient(135deg, rgba(76, 175, 80, 0.05) 0%, rgba(76, 175, 80, 0.1) 100%) !important;
+}
+
+.youtube-filter-interest::before {
+  content: "★ 관심 콘텐츠";
+  position: absolute;
+  top: -8px;
+  left: 8px;
+  background: #4CAF50;
+  color: white;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: bold;
+  z-index: 1000;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* 쇼츠 차단 시 남은 공간 정리 */
+ytd-reel-shelf-renderer.youtube-filter-blocked,
+ytd-shorts.youtube-filter-blocked,
+ytd-reel-player-overlay-renderer.youtube-filter-blocked,
+ytd-reel-item-renderer.youtube-filter-blocked {
+  display: none !important;
+}
+
+/* 홈페이지에서 쇼츠 섹션 제거 후 레이아웃 조정 */
+#shorts-container.youtube-filter-blocked,
+[id*="shorts"].youtube-filter-blocked {
+  display: none !important;
+}
+
+/* 검색 결과에서 쇼츠 필터링 */
+ytd-video-renderer.youtube-filter-blocked,
+ytd-rich-item-renderer.youtube-filter-blocked {
+  display: none !important;
+}
+
+/* 추천 영상에서 쇼츠 제거 */
+ytd-rich-shelf-renderer.youtube-filter-blocked,
+ytd-section-list-renderer.youtube-filter-blocked {
+  display: none !important;
+}
+
+/* 클래스 기반 쇼츠 차단 */
+[class*="shorts"].youtube-filter-blocked,
+[class*="reel"].youtube-filter-blocked,
+[class*="vertical"].youtube-filter-blocked {
+  display: none !important;
+}
+
+/* 데이터 속성 기반 쇼츠 차단 */
+[data-testid*="shorts"].youtube-filter-blocked,
+[data-testid*="reel"].youtube-filter-blocked {
+  display: none !important;
+}
+
+/* 강제 숨김 처리 (쇼츠만) */
+.youtube-filter-blocked {
+  display: none !important;
+}
+
+/* 일반 영상이 실수로 차단되는 것을 방지 */
+ytd-video-renderer:not(.youtube-filter-blocked),
+ytd-rich-item-renderer:not(.youtube-filter-blocked),
+ytd-compact-video-renderer:not(.youtube-filter-blocked) {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* 관심 콘텐츠 우선순위 표시를 위한 애니메이션 */
+@keyframes interestHighlight {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+  100% { transform: scale(1); }
+}
+
+.youtube-filter-interest {
+  animation: interestHighlight 0.3s ease-in-out;
+}
+
+
+/* 모바일 반응형 지원 */
+@media (max-width: 768px) {
+  .youtube-filter-interest::before {
+    font-size: 9px;
+    padding: 1px 6px;
+    top: -6px;
+  }
+}
+
+/* 접근성 개선 */
+.youtube-filter-interest:focus {
+  outline: 3px solid #4CAF50;
+  outline-offset: 2px;
+}
+
+/* 로딩 상태 표시 */
+.youtube-filter-loading {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* 필터링 통계 표시 (개발용) */
+.youtube-filter-stats {
+  position: fixed;
+  top: 10px;
+  right: 10px;
+  background: rgba(0, 0, 0, 0.8);
+  color: white;
+  padding: 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  z-index: 10000;
+  display: none;
+}
+
+.youtube-filter-stats.show {
+  display: block;
+}
